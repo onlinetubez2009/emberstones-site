@@ -22,4 +22,21 @@
       box.appendChild(e);
     }
   }
+  // Trailer: poster until clicked, then play with sound and native controls.
+  var trailers = document.querySelectorAll(".trailer");
+  for (var t = 0; t < trailers.length; t++) {
+    (function (box) {
+      var video = box.querySelector("video");
+      var play = box.querySelector(".trailer-play");
+      if (!video || !play) return;
+      play.addEventListener("click", function () {
+        box.classList.add("playing");
+        video.controls = true;
+        video.muted = false;
+        var p = video.play();
+        if (p && p.catch) p.catch(function () { video.muted = true; video.play(); });
+        video.focus();
+      });
+    })(trailers[t]);
+  }
 })();
